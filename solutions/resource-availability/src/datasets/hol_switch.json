@@ -1,0 +1,12 @@
+{
+  "description": "Returns one record while holidays are counted and none when you untick Count holidays, so the India holiday list follows the switch. Reads pse__Est_Vs_Actuals__c.",
+  "source": {
+    "args": {
+      "q": "SELECT Id FROM pse__Est_Vs_Actuals__c WHERE pse__Time_Period_Type__c IN {{hol_period}} LIMIT 1"
+    },
+    "connector": "Salesforce org360",
+    "kind": "query",
+    "tool": "soqlQuery"
+  },
+  "title": "Holidays switch"
+}

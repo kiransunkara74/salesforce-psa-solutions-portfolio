@@ -1,0 +1,12 @@
+{
+  "description": "Each active resource’s first name, email address, practice and start date in the chosen practices, used to address follow-up emails and to pick the default team on the Allocated vs actual tab. Reads Contact.",
+  "source": {
+    "args": {
+      "q": "SELECT Id, Name, FirstName, Email, pse__Resource_Role__c, pse__Start_Date__c, pse__Practice__r.Name FROM Contact WHERE pse__Is_Resource__c = true AND pse__Is_Resource_Active__c = true AND pse__Resource_Role__c NOT IN ('ESM', 'Other') AND pse__Practice__r.Name IN {{practices}} LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "query",
+    "tool": "soqlQuery"
+  },
+  "title": "Resource names and emails"
+}

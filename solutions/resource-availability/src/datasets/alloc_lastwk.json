@@ -1,0 +1,12 @@
+{
+  "description": "Each resource’s project hours allocated for last week on the codes counted as project hours. Reads pse__Est_Vs_Actuals__c.",
+  "source": {
+    "args": {
+      "q": "SELECT pse__Resource__c rid, SUM(pse__Estimated_Hours__c) est FROM pse__Est_Vs_Actuals__c WHERE pse__Time_Period_Type__c = 'Week' AND pse__Start_Date__c = LAST_WEEK AND pse__Resource__r.pse__Is_Resource_Active__c = true AND pse__Resource__r.pse__Resource_Role__c NOT IN ('ESM', 'Other') AND pse__Resource__r.pse__Practice__r.Name IN {{practices}} AND pse__Resource__c NOT IN {{excluded}} AND pse__Project__r.pse__Project_Type__c != 'Paid Time Off' AND (NOT pse__Project__r.Name LIKE '%Holiday%') AND (pse__Project__r.pse__Project_Type__c IN {{project_types}} OR pse__Project__c IN {{project_ids}} ) GROUP BY pse__Resource__c LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "query",
+    "tool": "soqlQuery"
+  },
+  "title": "Allocated hours last week"
+}

@@ -1,0 +1,34 @@
+{
+  "description": "Resource requests with a resource held but not yet assigned (Hold status, no project yet) in all five practices, overlapping the forecast weeks, with total hours, requested bill rate, billable flag and opportunity. Reads pse__Resource_Request__c.",
+  "source": {
+    "args": {
+      "q": "SELECT Id, Name, pse__Resource__c, pse__Resource__r.Name, pse__Resource__r.pse__Resource_Role__c, pse__Resource__r.pse__Practice__r.Name, OpportunityName__c, Billable__c, pse__Requested_Bill_Rate__c, pse__Opportunity_Probability__c, pse__Start_Date__c, pse__End_Date__c, pse__SOW_Hours__c FROM pse__Resource_Request__c WHERE pse__Resource_Held__c = true AND pse__Assignment__c = null AND pse__Resource__r.pse__Is_Resource_Active__c = true AND pse__Resource__r.pse__Resource_Role__c NOT IN ('ESM', 'Other') AND pse__Resource__r.pse__Practice__r.Name IN ('Retail Technology (REX)', 'Migration, Integration & DW (MIND)', 'Financial Services Technology (MINT)', 'Marketing Technology (SPARK)', 'Managed Services') AND pse__Resource__c NOT IN {{excluded}} AND (CALENDAR_YEAR(pse__End_Date__c) > {{fc_from_year}} OR (CALENDAR_YEAR(pse__End_Date__c) = {{fc_from_year}} AND DAY_IN_YEAR(pse__End_Date__c) >= {{fc_from_day}} )) AND (CALENDAR_YEAR(pse__Start_Date__c) < {{fc_to_year}} OR (CALENDAR_YEAR(pse__Start_Date__c) = {{fc_to_year}} AND DAY_IN_YEAR(pse__Start_Date__c) <= {{fc_to_day}} )) LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "query",
+    "rules": {
+      "fc_from_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "fc_from_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      },
+      "fc_to_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "fc_to_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      }
+    },
+    "tool": "soqlQuery"
+  },
+  "title": "Held resource requests"
+}

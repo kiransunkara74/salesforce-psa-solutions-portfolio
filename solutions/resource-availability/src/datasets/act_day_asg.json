@@ -1,0 +1,34 @@
+{
+  "description": "Billable assignments and assignments on the codes counted as project hours that overlap the completed weeks chosen, with each PSA schedule’s weekday hours. Reads pse__Assignment__c and pse__Schedule__c.",
+  "source": {
+    "args": {
+      "q": "SELECT Id, pse__Resource__c, pse__Project__c, pse__Project__r.Name, pse__Project__r.pse__Project_Type__c, pse__Is_Billable__c, pse__Start_Date__c, pse__End_Date__c, pse__Schedule__c, pse__Schedule__r.pse__Start_Date__c, pse__Schedule__r.pse__End_Date__c, pse__Schedule__r.pse__Sunday_Hours__c, pse__Schedule__r.pse__Monday_Hours__c, pse__Schedule__r.pse__Tuesday_Hours__c, pse__Schedule__r.pse__Wednesday_Hours__c, pse__Schedule__r.pse__Thursday_Hours__c, pse__Schedule__r.pse__Friday_Hours__c, pse__Schedule__r.pse__Saturday_Hours__c FROM pse__Assignment__c WHERE pse__Resource__r.pse__Is_Resource_Active__c = true AND pse__Resource__r.pse__Resource_Role__c NOT IN ('ESM', 'Other') AND pse__Resource__r.pse__Practice__r.Name IN {{practices}} AND pse__Resource__c NOT IN {{excluded}} AND (pse__Is_Billable__c = true OR (pse__Project__r.pse__Project_Type__c != 'Paid Time Off' AND (NOT pse__Project__r.Name LIKE '%Holiday%') AND (pse__Project__r.pse__Project_Type__c IN {{project_types}} OR pse__Project__c IN {{project_ids}} ))) AND (CALENDAR_YEAR(pse__End_Date__c) > {{a_from_year}} OR (CALENDAR_YEAR(pse__End_Date__c) = {{a_from_year}} AND DAY_IN_YEAR(pse__End_Date__c) >= {{a_from_day}} )) AND (CALENDAR_YEAR(pse__Start_Date__c) < {{a_to_year}} OR (CALENDAR_YEAR(pse__Start_Date__c) = {{a_to_year}} AND DAY_IN_YEAR(pse__Start_Date__c) <= {{a_to_day}} )) LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "query",
+    "rules": {
+      "a_from_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "a_from_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      },
+      "a_to_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "a_to_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      }
+    },
+    "tool": "soqlQuery"
+  },
+  "title": "Assignment schedules, completed weeks"
+}

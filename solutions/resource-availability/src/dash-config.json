@@ -1,0 +1,98 @@
+{
+  "dash/meta": {
+    "title": "Resource Availability"
+  },
+  "dash/params (defaults)": {
+    "a_excl": [
+      "003XXXXXXXXXXXX004",
+      "003XXXXXXXXXXXX002"
+    ],
+    "a_from": "2026-10-11",
+    "a_from_day": 284,
+    "a_from_year": 2026,
+    "a_mail": "",
+    "a_to": "2026-11-07",
+    "a_to_day": 311,
+    "a_to_year": 2026,
+    "a_view": "all_ap",
+    "agrain": "week",
+    "excluded": [
+      "003000000000000AAA",
+      "003YYYYYYYYYYYY001",
+      "003YYYYYYYYYYYY002",
+      "003YYYYYYYYYYYY003",
+      "003YYYYYYYYYYYY004",
+      "003YYYYYYYYYYYY005",
+      "003YYYYYYYYYYYY006",
+      "003YYYYYYYYYYYY007",
+      "003YYYYYYYYYYYY008",
+      "003XXXXXXXXXXXX002",
+      "003XXXXXXXXXXXX004",
+      "003YYYYYYYYYYYY009",
+      "003YYYYYYYYYYYY010",
+      "003YYYYYYYYYYYY011"
+    ],
+    "expanded": [
+      "003000000000000AAA"
+    ],
+    "f_end": "",
+    "f_hours": 0,
+    "f_min": 1,
+    "f_mode": "all",
+    "f_run": false,
+    "f_skills": [],
+    "f_start": "",
+    "f_unit": "total",
+    "fc_excl": [
+      "003XXXXXXXXXXXX004",
+      "003XXXXXXXXXXXX002"
+    ],
+    "fc_from": "2026-11-22",
+    "fc_from_day": 326,
+    "fc_from_year": 2026,
+    "fc_held": false,
+    "fc_to": "2026-12-19",
+    "fc_to_day": 353,
+    "fc_to_year": 2026,
+    "from_date": "2026-10-25",
+    "from_day": 298,
+    "from_year": 2026,
+    "grain": "week",
+    "hol_period": [
+      "Week"
+    ],
+    "hol_status": [
+      "Approved",
+      "Submitted"
+    ],
+    "hol_to_day": 353,
+    "hol_to_year": 2026,
+    "person": "",
+    "pm_aid": "",
+    "practices": [
+      "Retail Technology (REX)"
+    ],
+    "project_ids": [
+      "a8GYYYYYYYYYYYY012",
+      "a8GYYYYYYYYYYYY013"
+    ],
+    "project_types": [
+      "Customer Project",
+      "Staffing",
+      "Third-Party Staffing"
+    ],
+    "pto_types": [
+      "Paid Time Off"
+    ],
+    "role": "All roles",
+    "roles": [],
+    "show": "all",
+    "team_done": [
+      "Retail Technology (REX)",
+      "Managed Services"
+    ],
+    "to_date": "2026-12-19",
+    "to_day": 353,
+    "to_year": 2026
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "description": "Each resource’s hours allocated on billable assignments, per project and completed week. Reads pse__Est_Vs_Actuals__c.",
+  "source": {
+    "args": {
+      "q": "SELECT pse__Resource__c rid, pse__Resource__r.Name rname, pse__Resource__r.pse__Resource_Role__c role, pse__Project__c pid, pse__Project__r.Name proj, pse__Start_Date__c wk, SUM(pse__Estimated_Hours__c) est FROM pse__Est_Vs_Actuals__c WHERE pse__Time_Period_Type__c = 'Week' AND pse__Assignment__r.pse__Is_Billable__c = true AND pse__Resource__r.pse__Is_Resource_Active__c = true AND pse__Resource__r.pse__Resource_Role__c NOT IN ('ESM', 'Other') AND pse__Resource__r.pse__Practice__r.Name IN {{practices}} AND pse__Resource__c NOT IN {{excluded}} AND (CALENDAR_YEAR(pse__Start_Date__c) > {{a_from_year}} OR (CALENDAR_YEAR(pse__Start_Date__c) = {{a_from_year}} AND DAY_IN_YEAR(pse__Start_Date__c) >= {{a_from_day}} )) AND (CALENDAR_YEAR(pse__Start_Date__c) < {{a_to_year}} OR (CALENDAR_YEAR(pse__Start_Date__c) = {{a_to_year}} AND DAY_IN_YEAR(pse__Start_Date__c) <= {{a_to_day}} )) AND pse__End_Date__c < TODAY GROUP BY pse__Resource__c, pse__Resource__r.Name, pse__Resource__r.pse__Resource_Role__c, pse__Project__c, pse__Project__r.Name, pse__Start_Date__c LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "query",
+    "rules": {
+      "a_from_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "a_from_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      },
+      "a_to_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "a_to_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      }
+    },
+    "tool": "soqlQuery"
+  },
+  "title": "Billable allocations per week"
+}

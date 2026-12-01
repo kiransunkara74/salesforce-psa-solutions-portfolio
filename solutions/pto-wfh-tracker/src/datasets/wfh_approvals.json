@@ -1,0 +1,32 @@
+{
+  "description": "When each WFH request was submitted, approved or rejected, and by whom, for active resources only, leaving out requests archived or deleted (status Archive/Delete).",
+  "langs": {
+    "q": "sql"
+  },
+  "source": {
+    "args": {
+      "q": "SELECT TargetObjectId, Status, CreatedDate, CompletedDate, LastActor.Name FROM ProcessInstance WHERE TargetObjectId IN (SELECT Id FROM Request__c WHERE Is_WFH_Request__c = true AND Status__c != 'Archive/Delete' AND Related_To__r.pse__Is_Resource_Active__c = true AND Practice__c = '{{w_practice}}' AND WFHEndDate__c >= {{w_from}} AND WFHStartDate__c <= {{w_to}}) ORDER BY CreatedDate LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "call",
+    "rules": {
+      "w_from": {
+        "pattern": "^[0-9]{4}-[01][0-9]-[0-3][0-9]$"
+      },
+      "w_practice": {
+        "enum": [
+          "Retail Technology (REX)",
+          "Migration, Integration & DW (MIND)",
+          "Financial Services Technology (MINT)",
+          "Marketing Technology (SPARK)",
+          "Managed Services"
+        ]
+      },
+      "w_to": {
+        "pattern": "^[0-9]{4}-[01][0-9]-[0-3][0-9]$"
+      }
+    },
+    "tool": "soqlQuery"
+  },
+  "title": "WFH approval history"
+}

@@ -1,0 +1,44 @@
+{
+  "description": "Each person's approved and submitted timecard hours on holiday codes (Public Holidays), by day, from the first chosen week through the end of the last. The same source Utilization dashboard uses. Reads pse__Timecard__c.",
+  "source": {
+    "args": {
+      "q": "SELECT pse__Resource__c rid, pse__Start_Date__c d, SUM(pse__Total_Hours__c) hrs FROM pse__Timecard__c WHERE pse__Project__r.Name LIKE '%Holiday%' AND pse__Status__c IN {{hol_status}} AND pse__Resource__r.pse__Is_Resource_Active__c = true AND pse__Resource__r.pse__Resource_Role__c NOT IN ('ESM', 'Other') AND pse__Resource__r.pse__Practice__r.Name IN {{practices}} AND (CALENDAR_YEAR(pse__Start_Date__c) > {{from_year}} OR (CALENDAR_YEAR(pse__Start_Date__c) = {{from_year}} AND DAY_IN_YEAR(pse__Start_Date__c) >= {{from_day}} )) AND (CALENDAR_YEAR(pse__Start_Date__c) < {{hol_to_year}} OR (CALENDAR_YEAR(pse__Start_Date__c) = {{hol_to_year}} AND DAY_IN_YEAR(pse__Start_Date__c) <= {{hol_to_day}} )) AND pse__Resource__c NOT IN {{excluded}} GROUP BY pse__Resource__c, pse__Start_Date__c HAVING SUM(pse__Total_Hours__c) > 0 ORDER BY pse__Resource__c, pse__Start_Date__c LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "query",
+    "rules": {
+      "from_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "from_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      },
+      "hol_to_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "hol_to_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      },
+      "to_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "to_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      }
+    },
+    "tool": "soqlQuery"
+  },
+  "title": "Holidays from timecards"
+}

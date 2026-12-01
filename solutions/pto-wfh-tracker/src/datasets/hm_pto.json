@@ -1,0 +1,23 @@
+{
+  "description": "PTO timecard hours of active resources in the five teams in the chosen year, approved and submitted only, grouped by team and timecard dates.",
+  "langs": {
+    "q": "sql"
+  },
+  "source": {
+    "args": {
+      "q": "SELECT pse__Resource__r.pse__Practice__r.Name practice, pse__Start_Date__c ws, pse__End_Date__c we, SUM(pse__Sunday_Hours__c) su, SUM(pse__Monday_Hours__c) mo, SUM(pse__Tuesday_Hours__c) tu, SUM(pse__Wednesday_Hours__c) wd, SUM(pse__Thursday_Hours__c) th, SUM(pse__Friday_Hours__c) fr, SUM(pse__Saturday_Hours__c) sa FROM pse__Timecard__c WHERE pse__Project__r.pse__Project_Type__c = 'Paid Time Off' AND pse__Total_Hours__c > 0 AND pse__Status__c IN ('Approved','Submitted') AND pse__Resource__r.pse__Is_Resource_Active__c = true AND pse__Resource__r.pse__Practice__r.Name IN ('Retail Technology (REX)','Migration, Integration & DW (MIND)','Financial Services Technology (MINT)','Marketing Technology (SPARK)','Managed Services') AND pse__End_Date__c >= {{hm_from}} AND pse__Start_Date__c <= {{hm_to}} GROUP BY pse__Resource__r.pse__Practice__r.Name, pse__Start_Date__c, pse__End_Date__c LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "call",
+    "rules": {
+      "hm_from": {
+        "pattern": "^[0-9]{4}-01-01$"
+      },
+      "hm_to": {
+        "pattern": "^[0-9]{4}-12-31$"
+      }
+    },
+    "tool": "soqlQuery"
+  },
+  "title": "PTO days for the heat map"
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Every active resource in the five practices, with role, used for each practice’s capacity (40 hours × weeks × resources). Reads Contact.",
+  "source": {
+    "args": {
+      "q": "SELECT Id, Name, pse__Resource_Role__c, pse__Practice__r.Name, pse__Region__r.Name FROM Contact WHERE pse__Is_Resource__c = true AND pse__Is_Resource_Active__c = true AND pse__Resource_Role__c NOT IN ('ESM', 'Other') AND pse__Practice__r.Name IN ('Retail Technology (REX)', 'Migration, Integration & DW (MIND)', 'Financial Services Technology (MINT)', 'Marketing Technology (SPARK)', 'Managed Services') LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "query",
+    "tool": "soqlQuery"
+  },
+  "title": "Active resources in all practices"
+}

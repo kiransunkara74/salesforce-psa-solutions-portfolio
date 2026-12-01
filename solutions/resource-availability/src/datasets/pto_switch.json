@@ -1,0 +1,12 @@
+{
+  "description": "Returns one record while PTO is counted and none when you untick Count PTO. Reads pse__Proj__c.",
+  "source": {
+    "args": {
+      "q": "SELECT Id FROM pse__Proj__c WHERE pse__Project_Type__c IN {{pto_types}} LIMIT 1"
+    },
+    "connector": "Salesforce org360",
+    "kind": "query",
+    "tool": "soqlQuery"
+  },
+  "title": "PTO switch"
+}

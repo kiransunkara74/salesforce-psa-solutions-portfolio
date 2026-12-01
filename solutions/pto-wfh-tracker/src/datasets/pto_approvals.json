@@ -1,0 +1,32 @@
+{
+  "description": "When each PTO timecard was submitted, approved or rejected, and by whom.",
+  "langs": {
+    "q": "sql"
+  },
+  "source": {
+    "args": {
+      "q": "SELECT TargetObjectId, Status, CreatedDate, CompletedDate, LastActor.Name FROM ProcessInstance WHERE TargetObjectId IN (SELECT Id FROM pse__Timecard_Header__c WHERE pse__Project__r.pse__Project_Type__c = 'Paid Time Off' AND pse__Total_Hours__c > 0 AND pse__Resource__r.pse__Is_Resource_Active__c = true AND pse__Resource__r.pse__Practice__r.Name = '{{practice}}' AND pse__End_Date__c >= {{from}} AND pse__Start_Date__c <= {{to}}) ORDER BY CreatedDate LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "call",
+    "rules": {
+      "from": {
+        "pattern": "^[0-9]{4}-[01][0-9]-[0-3][0-9]$"
+      },
+      "practice": {
+        "enum": [
+          "Retail Technology (REX)",
+          "Migration, Integration & DW (MIND)",
+          "Financial Services Technology (MINT)",
+          "Marketing Technology (SPARK)",
+          "Managed Services"
+        ]
+      },
+      "to": {
+        "pattern": "^[0-9]{4}-[01][0-9]-[0-3][0-9]$"
+      }
+    },
+    "tool": "soqlQuery"
+  },
+  "title": "PTO approval history"
+}

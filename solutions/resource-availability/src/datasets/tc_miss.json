@@ -1,0 +1,37 @@
+{
+  "description": "PSA’s Missing Timecard records with the same filters as leadership’s H2 Timecard Violations report (active resources, utilization target above 0%, not contractors, not Practice Lead / Principal Architect / Principal Consultant), across all practices: one per resource and week that PSA’s Monday 3:00 PM US Eastern check found without a timecard, with the resource’s manager and practice, when it was flagged, when the timecard came in, days late and the DLT decision. Weeks by start date in the Timecard violations section’s dates. Reads pse__Missing_Timecard__c.",
+  "langs": {
+    "q": "sql"
+  },
+  "source": {
+    "args": {
+      "q": "SELECT pse__Resource__c, pse__Resource__r.Name, pse__Resource__r.FirstName, pse__Resource__r.Email, pse__Resource__r.pse__Practice__r.Name, pse__Resource__r.pse__Resource_Role__c, Manager__c, pse__Start_Date__c, CreatedDate, pse__Date_Timecard_Entered__c, Timecard_Still_Missing__c, Hrs_Late__c, DLTApprovalStatus__c, DLTApprovalReason__c FROM pse__Missing_Timecard__c WHERE pse__Resource__r.pse__Is_Resource_Active__c = true AND pse__Resource__r.pse__Utilization_Target__c > 0 AND (NOT pse__Resource__r.ContactType__c LIKE '%Contract%') AND pse__Resource__r.pse__Resource_Role__c NOT IN ('Practice Lead', 'Principal Architect', 'Principal Consultant') AND (CALENDAR_YEAR(pse__Start_Date__c) > {{mt_from_year}} OR (CALENDAR_YEAR(pse__Start_Date__c) = {{mt_from_year}} AND DAY_IN_YEAR(pse__Start_Date__c) >= {{mt_from_day}} )) AND (CALENDAR_YEAR(pse__Start_Date__c) < {{mt_to_year}} OR (CALENDAR_YEAR(pse__Start_Date__c) = {{mt_to_year}} AND DAY_IN_YEAR(pse__Start_Date__c) <= {{mt_to_day}} )) ORDER BY pse__Start_Date__c LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "query",
+    "rules": {
+      "mt_from_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "mt_from_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      },
+      "mt_to_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "mt_to_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      }
+    },
+    "tool": "soqlQuery"
+  },
+  "title": "PSA missing timecards (violations)"
+}

@@ -1,0 +1,23 @@
+{
+  "description": "WFH requests of active resources in the five teams that overlap the chosen year, grouped by team and dates, leaving out rejected, archived or deleted requests.",
+  "langs": {
+    "q": "sql"
+  },
+  "source": {
+    "args": {
+      "q": "SELECT Related_To__r.pse__Practice__r.Name practice, WFHStartDate__c ws, WFHEndDate__c we, COUNT(Id) n FROM Request__c WHERE Is_WFH_Request__c = true AND Status__c != 'Archive/Delete' AND Related_To__r.pse__Is_Resource_Active__c = true AND WFH_Approval_Status__c != 'Rejected' AND Practice__c IN ('Retail Technology (REX)','Migration, Integration & DW (MIND)','Financial Services Technology (MINT)','Marketing Technology (SPARK)','Managed Services') AND WFHEndDate__c >= {{hm_from}} AND WFHStartDate__c <= {{hm_to}} GROUP BY Related_To__r.pse__Practice__r.Name, WFHStartDate__c, WFHEndDate__c LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "call",
+    "rules": {
+      "hm_from": {
+        "pattern": "^[0-9]{4}-01-01$"
+      },
+      "hm_to": {
+        "pattern": "^[0-9]{4}-12-31$"
+      }
+    },
+    "tool": "soqlQuery"
+  },
+  "title": "WFH days for the heat map"
+}

@@ -1,0 +1,44 @@
+{
+  "description": "Schedule exceptions (date ranges with their own weekday hours) on those assignments’ schedules, overlapping the chosen weeks. Reads pse__Schedule_Exception__c.",
+  "source": {
+    "args": {
+      "q": "SELECT pse__Schedule__c, pse__Date__c, pse__End_Date__c, pse__Monday_Hours__c, pse__Tuesday_Hours__c, pse__Wednesday_Hours__c, pse__Thursday_Hours__c, pse__Friday_Hours__c, pse__Saturday_Hours__c, pse__Sunday_Hours__c FROM pse__Schedule_Exception__c WHERE pse__Schedule__c IN (SELECT pse__Schedule__c FROM pse__Assignment__c WHERE pse__Resource__r.pse__Is_Resource_Active__c = true AND pse__Resource__r.pse__Resource_Role__c NOT IN ('ESM', 'Other') AND pse__Resource__r.pse__Practice__r.Name IN {{practices}} AND pse__Resource__c NOT IN {{excluded}} AND (CALENDAR_YEAR(pse__End_Date__c) > {{from_year}} OR (CALENDAR_YEAR(pse__End_Date__c) = {{from_year}} AND DAY_IN_YEAR(pse__End_Date__c) >= {{from_day}} )) AND (CALENDAR_YEAR(pse__Start_Date__c) < {{hol_to_year}} OR (CALENDAR_YEAR(pse__Start_Date__c) = {{hol_to_year}} AND DAY_IN_YEAR(pse__Start_Date__c) <= {{hol_to_day}} ))) AND (CALENDAR_YEAR(pse__End_Date__c) > {{from_year}} OR (CALENDAR_YEAR(pse__End_Date__c) = {{from_year}} AND DAY_IN_YEAR(pse__End_Date__c) >= {{from_day}} )) AND (CALENDAR_YEAR(pse__Date__c) < {{hol_to_year}} OR (CALENDAR_YEAR(pse__Date__c) = {{hol_to_year}} AND DAY_IN_YEAR(pse__Date__c) <= {{hol_to_day}} )) ORDER BY pse__Schedule__c, pse__Date__c LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "query",
+    "rules": {
+      "from_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "from_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      },
+      "hol_to_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "hol_to_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      },
+      "to_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "to_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      }
+    },
+    "tool": "soqlQuery"
+  },
+  "title": "Schedule exceptions"
+}

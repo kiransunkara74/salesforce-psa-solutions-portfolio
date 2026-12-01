@@ -1,0 +1,25 @@
+{
+  "dash/meta": {
+    "title": "PTO & WFH Tracker"
+  },
+  "dash/settings": {
+    "updates": "viewed"
+  },
+  "dash/params (defaults)": {
+    "from": "2026-09-01",
+    "hm_from": "2026-01-01",
+    "hm_to": "2026-12-31",
+    "p_fm": 9,
+    "p_fy": 2026,
+    "p_person": "",
+    "p_tm": 12,
+    "p_ty": 2026,
+    "p_week": "",
+    "practice": "Retail Technology (REX)",
+    "status": "all",
+    "to": "2026-12-31",
+    "w_person": "",
+    "w_practice": "Retail Technology (REX)",
+    "w_status": "all"
+  }
+}

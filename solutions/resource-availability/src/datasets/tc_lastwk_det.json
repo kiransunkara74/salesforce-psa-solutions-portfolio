@@ -1,0 +1,15 @@
+{
+  "description": "Each resource’s timecard hours last week (Sunday to Saturday, Salesforce LAST_WEEK) per project, status and day, across all codes; PTO is the Paid Time Off project type and holidays are projects named Holiday. Reads pse__Timecard__c.",
+  "langs": {
+    "q": "sql"
+  },
+  "source": {
+    "args": {
+      "q": "SELECT pse__Resource__c rid, pse__Project__r.Name proj, pse__Project__r.pse__Project_Type__c pt, pse__Status__c st, pse__Start_Date__c d, SUM(pse__Total_Hours__c) hrs FROM pse__Timecard__c WHERE pse__Start_Date__c = LAST_WEEK AND pse__Resource__r.pse__Is_Resource_Active__c = true AND pse__Resource__r.pse__Resource_Role__c NOT IN ('ESM', 'Other') AND pse__Resource__r.pse__Practice__r.Name IN {{practices}} AND pse__Resource__c NOT IN {{excluded}} GROUP BY pse__Resource__c, pse__Project__r.Name, pse__Project__r.pse__Project_Type__c, pse__Status__c, pse__Start_Date__c HAVING SUM(pse__Total_Hours__c) > 0 LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "query",
+    "tool": "soqlQuery"
+  },
+  "title": "Timecards last week by project and day"
+}

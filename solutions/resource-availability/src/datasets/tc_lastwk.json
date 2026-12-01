@@ -1,0 +1,12 @@
+{
+  "description": "Each resource’s timecard hours for last week (Sunday to Saturday, Salesforce LAST_WEEK), by status, across all codes. Reads pse__Timecard__c.",
+  "source": {
+    "args": {
+      "q": "SELECT pse__Resource__c rid, pse__Resource__r.Name rname, pse__Resource__r.pse__Resource_Role__c role, pse__Status__c st, SUM(pse__Total_Hours__c) hrs FROM pse__Timecard__c WHERE pse__Start_Date__c = LAST_WEEK AND pse__Resource__r.pse__Is_Resource_Active__c = true AND pse__Resource__r.pse__Resource_Role__c NOT IN ('ESM', 'Other') AND pse__Resource__r.pse__Practice__r.Name IN {{practices}} AND pse__Resource__c NOT IN {{excluded}} GROUP BY pse__Resource__c, pse__Resource__r.Name, pse__Resource__r.pse__Resource_Role__c, pse__Status__c LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "query",
+    "tool": "soqlQuery"
+  },
+  "title": "Timecards last week"
+}

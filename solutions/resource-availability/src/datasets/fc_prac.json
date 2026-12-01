@@ -1,0 +1,34 @@
+{
+  "description": "Each active resource’s forecast hours per assignment for all five practices over the forecast weeks, billable and non-billable, with each assignment’s bill rate, on the codes counted as project hours. Reads pse__Est_Vs_Actuals__c.",
+  "source": {
+    "args": {
+      "q": "SELECT pse__Resource__r.pse__Practice__r.Name prac, pse__Resource__c rid, pse__Resource__r.pse__Resource_Role__c role, pse__Assignment__c aid, pse__Assignment__r.pse__Is_Billable__c ab, MAX(pse__Assignment__r.pse__Bill_Rate__c) rate, SUM(pse__Estimated_Hours__c) est FROM pse__Est_Vs_Actuals__c WHERE pse__Time_Period_Type__c = 'Week' AND pse__Resource__r.pse__Is_Resource_Active__c = true AND pse__Resource__r.pse__Resource_Role__c NOT IN ('ESM', 'Other') AND pse__Resource__r.pse__Practice__r.Name IN ('Retail Technology (REX)', 'Migration, Integration & DW (MIND)', 'Financial Services Technology (MINT)', 'Marketing Technology (SPARK)', 'Managed Services') AND (CALENDAR_YEAR(pse__Start_Date__c) > {{fc_from_year}} OR (CALENDAR_YEAR(pse__Start_Date__c) = {{fc_from_year}} AND DAY_IN_YEAR(pse__Start_Date__c) >= {{fc_from_day}} )) AND (CALENDAR_YEAR(pse__Start_Date__c) < {{fc_to_year}} OR (CALENDAR_YEAR(pse__Start_Date__c) = {{fc_to_year}} AND DAY_IN_YEAR(pse__Start_Date__c) <= {{fc_to_day}} )) AND pse__Project__r.pse__Project_Type__c != 'Paid Time Off' AND (NOT pse__Project__r.Name LIKE '%Holiday%') AND (pse__Project__r.pse__Project_Type__c IN {{project_types}} OR pse__Project__c IN {{project_ids}} ) GROUP BY pse__Resource__r.pse__Practice__r.Name, pse__Resource__c, pse__Resource__r.pse__Resource_Role__c, pse__Assignment__c, pse__Assignment__r.pse__Is_Billable__c HAVING SUM(pse__Estimated_Hours__c) > 0 LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "query",
+    "rules": {
+      "fc_from_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "fc_from_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      },
+      "fc_to_day": {
+        "maximum": 366,
+        "minimum": 1,
+        "type": "number"
+      },
+      "fc_to_year": {
+        "maximum": 2100,
+        "minimum": 2000,
+        "type": "number"
+      }
+    },
+    "tool": "soqlQuery"
+  },
+  "title": "Forecast hours by practice"
+}

@@ -1,0 +1,26 @@
+{
+  "description": "Each resource’s WFH requests and total WFH days (all statuses) starting between 1 Sep and 31 Dec 2026, the period the 20-day WFH quota covers. The 2027 quota has not been announced. Reads Request__c, for active resources only and leaving out rejected requests, leaving out requests archived or deleted (status Archive/Delete).",
+  "langs": {
+    "q": "sql"
+  },
+  "source": {
+    "args": {
+      "q": "SELECT Related_To__c rid, Related_To__r.Name rname, COUNT(Id) n, SUM(WFH_Total_Number_Of_Days__c) days FROM Request__c WHERE Is_WFH_Request__c = true AND Status__c != 'Archive/Delete' AND Related_To__r.pse__Is_Resource_Active__c = true AND WFH_Approval_Status__c != 'Rejected' AND Practice__c = '{{w_practice}}' AND WFHStartDate__c >= 2026-09-01 AND WFHStartDate__c <= 2026-12-31 GROUP BY Related_To__c, Related_To__r.Name LIMIT 2000"
+    },
+    "connector": "Salesforce org360",
+    "kind": "call",
+    "rules": {
+      "w_practice": {
+        "enum": [
+          "Retail Technology (REX)",
+          "Migration, Integration & DW (MIND)",
+          "Financial Services Technology (MINT)",
+          "Marketing Technology (SPARK)",
+          "Managed Services"
+        ]
+      }
+    },
+    "tool": "soqlQuery"
+  },
+  "title": "WFH quota use, Sep–Dec 2026"
+}

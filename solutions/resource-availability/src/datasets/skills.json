@@ -1,0 +1,10 @@
+{
+  "title": "Skills tracker (not published)",
+  "description": "Attached file of self-ratings (0–4) on Salesforce skills for each resource, exported from the team skills sheet. Personal data: the file itself is not included in this repository. Expected columns: resource, skill, rating.",
+  "source": {
+    "kind": "file",
+    "format": "json",
+    "name": "skills.json",
+    "url": "/_blob/<asset-id>"
+  }
+}
