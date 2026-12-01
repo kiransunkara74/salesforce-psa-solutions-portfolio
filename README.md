@@ -2,7 +2,7 @@
 
 **Kiran Sunkara** · Salesforce PSA · Resource management analytics · AI-assisted solution delivery
 
-[LinkedIn](https://www.linkedin.com/in/kiran-kumar-sunkara) · [Email](mailto:kiransunkara74@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/kiran-kumar-sunkara)
 
 This portfolio collects internal tools I designed and built to solve real resource-management problems on Salesforce PSA (Certinia / FinancialForce PSA). Each solution is documented end to end: the business problem, requirements, design, development, testing, and guides for both users and developers.
 
