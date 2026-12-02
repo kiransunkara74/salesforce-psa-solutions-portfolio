@@ -1,4 +1,5 @@
 # PTO & WFH Tracker — Technical Design & Developer Guide
+<!-- {% raw %} -->
 
 *Version 1.0 · December 2026 · Owner: Kiran Sunkara*
 
@@ -305,3 +306,5 @@ The simplest way to change the tracker is to ask Claude in a chat, pasting the t
 | Owner | Kiran Sunkara is the owner. No other editors are named for now, so only the owner can save changes to the tracker. |
 | 2027 WFH quota | To be announced in January 2027. Until then the quota column keeps measuring Sep–Dec 2026. Update the tracker by 31 Jan 2027 using the "New WFH quota period or limit" recipe in section 7. |
 | Default people | The seven people in `PW_DEFAULT` stay ticked by default for now. |
+
+<!-- {% endraw %} -->

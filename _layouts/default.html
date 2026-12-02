@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign page_title = page.title | default: site.title %}
+  <title>{% if page_title != site.title %}{{ page_title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | strip_html | strip_newlines | truncate: 200 }}">
+  <meta name="author" content="{{ site.author }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ site.description | strip_newlines | truncate: 200 }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --ink: #1b1f24;
+      --ink-2: #4a5360;
+      --ink-3: #6b7480;
+      --line: #e3e6ea;
+      --line-2: #eef0f3;
+      --accent: #1f5fbf;
+      --accent-ink: #164a96;
+      --accent-soft: #eaf1fb;
+      --code-bg: #f3f4f6;
+      --radius: 10px;
+      --max: 1060px;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* Header */
+    .site-header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+    .site-header .inner { max-width: var(--max); margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+    .brand:hover { text-decoration: none; color: var(--ink); }
+    .brand-mark { width: 26px; height: 26px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+    .site-nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+    .site-nav a { color: var(--ink-2); font-size: 14px; font-weight: 500; padding: 6px 10px; border-radius: 7px; }
+    .site-nav a:hover { background: var(--line-2); color: var(--ink); text-decoration: none; }
+    .site-nav a.active { color: var(--accent-ink); background: var(--accent-soft); }
+    .site-nav a.gh { border: 1px solid var(--line); }
+
+    /* Page */
+    .page { max-width: var(--max); margin: 28px auto 48px; padding: 0 24px; }
+    .crumbs { font-size: 13px; color: var(--ink-3); margin: 0 0 12px; }
+    .crumbs a { color: var(--ink-3); }
+    .content { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 40px 48px; }
+
+    /* Markdown */
+    .content > :first-child { margin-top: 0; }
+    h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.015em; scroll-margin-top: 80px; }
+    h1 { font-size: 32px; font-weight: 700; margin: 0 0 16px; }
+    h2 { font-size: 23px; font-weight: 650; margin: 44px 0 14px; padding-top: 18px; border-top: 1px solid var(--line-2); }
+    h3 { font-size: 18px; font-weight: 600; margin: 30px 0 10px; }
+    h4 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+    p, ul, ol { margin: 0 0 16px; }
+    ul, ol { padding-left: 24px; }
+    li + li { margin-top: 4px; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
+    blockquote { margin: 0 0 18px; padding: 12px 18px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; color: var(--ink-2); }
+    blockquote p:last-child { margin-bottom: 0; }
+    em { color: var(--ink-2); }
+    strong { font-weight: 600; }
+    img { max-width: 100%; height: auto; }
+    .content img:not([src*="shields.io"]) { border: 1px solid var(--line); border-radius: 8px; display: block; margin: 8px 0 20px; background: #fff; }
+    .content p > img[src*="shields.io"] { margin-right: 4px; vertical-align: middle; }
+    a.img-link { display: block; }
+    a.img-link:hover img { border-color: var(--accent); }
+
+    code, pre { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; }
+    :not(pre) > code { background: var(--code-bg); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+    pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; overflow-x: auto; line-height: 1.55; margin: 0 0 20px; }
+    pre code { background: none; padding: 0; font-size: 13px; }
+    .highlighter-rouge .highlight { background: none; }
+    .highlight .k, .highlight .kd, .highlight .kn { color: #8a2c9d; }
+    .highlight .s, .highlight .s1, .highlight .s2 { color: #1a7f37; }
+    .highlight .c, .highlight .c1, .highlight .cm { color: #6b7480; font-style: italic; }
+    .highlight .mi, .highlight .mf { color: #0b5cad; }
+
+    /* Tables scroll sideways on narrow screens instead of squashing */
+    table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; margin: 0 0 22px; font-size: 14.5px; }
+    th, td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #f8f9fb; font-weight: 600; white-space: nowrap; }
+    tr:nth-child(even) td { background: #fcfcfd; }
+    td img { margin: 4px 0 !important; min-width: 280px; }
+
+    /* Mermaid diagrams */
+    .diagram { margin: 8px 0 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; overflow-x: auto; text-align: center; }
+    .diagram svg { max-width: 100%; height: auto; }
+    .diagram pre.mermaid { background: none; border: 0; padding: 0; margin: 0; }
+
+    /* Footer */
+    .site-footer { max-width: var(--max); margin: 0 auto 40px; padding: 0 24px; color: var(--ink-3); font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+    .site-footer a { color: var(--ink-3); }
+
+    @media (max-width: 720px) {
+      .content { padding: 24px 18px; border-radius: 10px; }
+      .page { padding: 0 12px; margin-top: 16px; }
+      .site-header { position: static; }
+      .site-header .inner { padding: 12px 16px; gap: 8px; }
+      .site-nav { margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .site-nav a { white-space: nowrap; }
+      h1 { font-size: 26px; }
+      h2 { font-size: 20px; }
+      td img { min-width: 220px; }
+    }
+    @media print {
+      .site-header, .site-footer, .crumbs { display: none; }
+      .content { border: 0; padding: 0; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  {% assign repo_url = "https://github.com/" | append: site.repository %}
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark">PSA</span>{{ site.title }}</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>Home</a>
+        <a href="{{ '/solutions/pto-wfh-tracker/' | relative_url }}" {% if page.url contains '/pto-wfh-tracker/' %}class="active"{% endif %}>PTO &amp; WFH Tracker</a>
+        <a href="{{ '/solutions/resource-availability/' | relative_url }}" {% if page.url contains '/resource-availability/' %}class="active"{% endif %}>Resource Availability</a>
+        {% if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+        <a class="gh" href="{{ repo_url }}" target="_blank" rel="noopener">View on GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    {% if page.url != '/' %}
+    {% assign parts = page.url | split: '/' %}
+    <p class="crumbs">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      {% if page.url contains '/solutions/' and parts.size > 3 %}
+        {% assign sol = parts[2] %}
+        · <a href="{{ '/solutions/' | append: sol | append: '/' | relative_url }}">{% if sol == 'pto-wfh-tracker' %}PTO &amp; WFH Tracker{% elsif sol == 'resource-availability' %}Resource Availability{% else %}{{ sol }}{% endif %}</a>
+      {% endif %}
+      · {{ page_title }}
+    </p>
+    {% endif %}
+    <article class="content">
+      {{ content }}
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>© {{ site.time | date: '%Y' }} {{ site.author }}</span>
+    <span><a href="{{ repo_url }}/blob/main{{ page.path | prepend: '/' }}" target="_blank" rel="noopener">View this page's source</a></span>
+  </footer>
+
+  <script>
+    // Links into a solution's src/ folder point at GitHub, where the code is shown as code.
+    (function () {
+      var repo = {{ repo_url | jsonify }};
+      var base = {{ site.baseurl | jsonify }};
+      document.querySelectorAll('.content a[href]').forEach(function (a) {
+        var u;
+        try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+        if (u.origin !== location.origin || u.pathname.indexOf(base + '/') !== 0) return;
+        var rel = decodeURIComponent(u.pathname.slice(base.length + 1));
+        var m = rel.match(/^(.*\/src\/)(.+)$/);
+        if (!m) return;                                   // the src/ README page itself stays on the site
+        var isDir = /\/$/.test(rel);
+        a.href = repo + (isDir ? '/tree/main/' : '/blob/main/') + rel.replace(/\/$/, '');
+        a.target = '_blank'; a.rel = 'noopener';
+      });
+      // Screenshots open full size in a new tab.
+      document.querySelectorAll('.content img').forEach(function (img) {
+        if (/shields\.io/.test(img.src) || img.closest('a')) return;
+        var a = document.createElement('a');
+        a.href = img.src; a.target = '_blank'; a.rel = 'noopener'; a.className = 'img-link';
+        a.title = 'Open full size';
+        img.parentNode.insertBefore(a, img); a.appendChild(img);
+      });
+      // Mermaid code blocks become diagrams (GitHub draws these natively; Pages needs this).
+      var blocks = document.querySelectorAll('.content .language-mermaid, .content code.language-mermaid');
+      var seen = [];
+      blocks.forEach(function (el) {
+        var box = el.closest('div.language-mermaid') || el.closest('pre') || el;
+        if (seen.indexOf(box) !== -1) return; seen.push(box);
+        var src = (box.querySelector('code') || box).textContent;
+        var d = document.createElement('div');
+        d.className = 'diagram';
+        var p = document.createElement('pre');
+        p.className = 'mermaid'; p.textContent = src;
+        d.appendChild(p);
+        box.parentNode.replaceChild(d, box);
+      });
+      if (seen.length) {
+        var s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
+        s.onload = function () {
+          window.mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict',
+            flowchart: { htmlLabels: true, curve: 'basis' }, fontFamily: 'Inter, sans-serif' });
+          window.mermaid.run({ querySelector: '.diagram .mermaid' });
+        };
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>

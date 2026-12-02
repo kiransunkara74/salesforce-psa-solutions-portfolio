@@ -1,12 +1,12 @@
 # Screenshots
 
-Add PNG screenshots here and reference them from the solution README, for example `![PTO tab](assets/screenshots/pto-tab.png)`.
+Real views of the PTO & WFH Tracker. People and approvers are replaced with placeholders (Resource A–D, Manager 1–3) and company branding is removed.
 
-**Before committing any screenshot, anonymise it.** These are public files.
+| File | Shows |
+| --- | --- |
+| [pto-summary.png](pto-summary.png) | PTO tab: summary by resource and totals tiles |
+| [pto-requests.png](pto-requests.png) | One person's PTO: weekly trend, timecards with approvals, Resource Planner setup |
+| [wfh-tab.png](wfh-tab.png) | WFH tab: summary with 20-day quota, status tiles, one person's requests |
+| [heat-map.png](heat-map.png) | Heat map: WFH and PTO days across five teams |
 
-- Blur or replace every employee name, approver, manager and "set up by" name.
-- Hide request numbers, timecard numbers and WFH reasons or notes.
-- Crop out the browser address bar and any claude.ai or Salesforce URLs.
-- Remove the company logo from the header.
-
-Suggested shots: `pto-tab.png` (summary + tiles), `pto-trend.png`, `wfh-tab.png` (quota column), `heat-map.png`, `filters.png`.
+**Adding more:** anonymise first. Blur or replace every person's name, request reasons, the company logo and any URLs before committing, because this repository is public.

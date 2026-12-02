@@ -1,13 +1,18 @@
 # Screenshots
 
-Add PNG screenshots here and reference them from the solution README, for example `![Team availability](assets/screenshots/team-availability.png)`.
+Real views of Resource Availability. People and managers are replaced with placeholders (Resource A–D, Manager 1–2, Project Manager 1–2), client project names with "Client A–G" labels, bill rates and revenue are blurred, and company branding is removed.
 
-**Before committing any screenshot, anonymise it.** These are public files, and this tool shows more personal data than most.
+| File | Shows |
+| --- | --- |
+| [team-availability.png](team-availability.png) | Team availability: totals, weekly capacity chart, free hours per resource |
+| [team-availability-day-view.png](team-availability-day-view.png) | The same grid in Day view |
+| [resources-table.png](resources-table.png) | Resources table: capacity, booked %, first week with time |
+| [assignments.png](assignments.png) | Expanded codes, Resources table and one person's assignments |
+| [project-codes-and-holidays.png](project-codes-and-holidays.png) | Codes counted as project hours; India public holidays |
+| [staff-an-assignment.png](staff-an-assignment.png) | Staff an assignment: skills match with availability |
+| [allocated-vs-actual.png](allocated-vs-actual.png) | Allocated vs actual by person and project |
+| [timecard-compliance.png](timecard-compliance.png) | Timecard compliance (last week) and violations |
+| [forecast.png](forecast.png) | Forecasted Hours: billable share by practice, forecast grid |
+| [forecast-with-held.png](forecast-with-held.png) | Forecast including held resource requests |
 
-- Blur or replace every resource, manager and project manager name: availability grid, Resources table, assignments panel, timecard compliance and violations tables, forecast grid, staffing results.
-- Hide email addresses, the email draft panel and the Gmail draft list.
-- Hide bill rates, revenue figures and opportunity names if they are commercially sensitive.
-- Hide skill ratings shown in Staff an assignment results.
-- Crop out the browser address bar, claude.ai and Salesforce URLs, and the company logo.
-
-Suggested shots: `team-availability.png` (chart + weekly grid), `resources-table.png`, `staff-an-assignment.png`, `allocated-vs-actual.png`, `timecard-compliance.png`, `forecast-donuts.png`.
+**Adding more:** anonymise first. Blur or replace every person's name, client and project names, email addresses, bill rates and revenue, the company logo and any URLs before committing, because this repository is public.

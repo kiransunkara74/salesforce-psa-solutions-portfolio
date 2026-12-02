@@ -1,0 +1,49 @@
+# GitHub Pages site settings for the portfolio.
+# Site: https://kiransunkara74.github.io/salesforce-psa-solutions-portfolio/
+# Turn on in the repository: Settings → Pages → Deploy from a branch → main / (root).
+
+title: Salesforce PSA Solutions Portfolio
+description: >-
+  Live resource-management dashboards on Salesforce PSA, built on Claude and
+  documented end to end: business problem, design, development, testing and
+  guides for users and developers.
+author: Kiran Sunkara
+linkedin: https://www.linkedin.com/in/kiran-kumar-sunkara
+
+# Repository and address (used for the GitHub links and page URLs)
+repository: kiransunkara74/salesforce-psa-solutions-portfolio
+url: https://kiransunkara74.github.io
+baseurl: /salesforce-psa-solutions-portfolio
+
+# Pages renders the repository's Markdown as-is; these settings match GitHub's own rendering.
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+highlighter: rouge
+
+# All of these are built into GitHub Pages; listed so the behaviour is explicit.
+plugins:
+  - jekyll-relative-links          # links to .md files work on the site
+  - jekyll-optional-front-matter   # Markdown files need no front matter
+  - jekyll-readme-index            # each folder's README.md is its page
+  - jekyll-titles-from-headings    # page titles come from the first heading
+  - jekyll-default-layout
+relative_links:
+  enabled: true
+  collections: false
+
+# Every page uses the portfolio layout in _layouts/default.html
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+# Not published on the site (still visible in the repository)
+exclude:
+  - templates/
+  - "*.zip"
+  - Gemfile
+  - Gemfile.lock

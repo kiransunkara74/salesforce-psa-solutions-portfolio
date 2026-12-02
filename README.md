@@ -2,7 +2,7 @@
 
 **Kiran Sunkara** · Salesforce PSA · Resource management analytics · AI-assisted solution delivery
 
-[LinkedIn](https://www.linkedin.com/in/kiran-kumar-sunkara)
+[LinkedIn](https://www.linkedin.com/in/kiran-kumar-sunkara) · [View as website](https://kiransunkara74.github.io/salesforce-psa-solutions-portfolio/)
 
 This portfolio collects internal tools I designed and built to solve real resource-management problems on Salesforce PSA (Certinia / FinancialForce PSA). Each solution is documented end to end: the business problem, requirements, design, development, testing, and guides for both users and developers.
 
@@ -63,4 +63,4 @@ All tools are built as live, read-only dashboards on **Claude** (Anthropic) that
 
 ## A note on confidentiality
 
-These tools run inside a private Claude workspace against a private Salesforce org. Company branding, employee names, record Ids and all Salesforce data have been removed from this repository. Screenshots use anonymised or sample data.
+These tools run inside a private Claude workspace against a private Salesforce org. Company branding, employee names, record Ids and all Salesforce data have been removed from this repository. Screenshots are real views of the tools with people, managers and client names replaced by placeholders, and bill rates and revenue blurred.

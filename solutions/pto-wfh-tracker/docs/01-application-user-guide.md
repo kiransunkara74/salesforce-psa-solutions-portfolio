@@ -66,6 +66,8 @@ A request is included when any of its days fall inside the chosen dates. Days, h
 
 ## 4. The PTO tab
 
+![PTO tab](../assets/screenshots/pto-summary.png)
+
 PTO comes from weekly timecards on the **Paid Time Off** project in Salesforce, plus PTO scheduled in **Resource Planner**. One day of leave is counted as 8 hours.
 
 ### PTO summary by resource
@@ -92,6 +94,8 @@ Columns show PTO days per week (or per month when the range is longer than 26 we
 
 ### One person's PTO (after clicking a name)
 
+![One person's PTO: trend, timecards and Resource Planner setup](../assets/screenshots/pto-requests.png)
+
 **PTO set up in Resource Planner** lists each Setup PTO for Allocations entry: PTO dates, days, set up on, notice, and set up by. Rows set up on or after the leave day are marked Same day.
 
 **PTO requests** lists one row per weekly timecard:
@@ -116,6 +120,8 @@ Columns show PTO days per week (or per month when the range is longer than 26 we
 4. **Check late leave setup:** sort the summary by Same-day % and open anyone shown in red.
 
 ## 5. The WFH tab
+
+![WFH tab](../assets/screenshots/wfh-tab.png)
 
 WFH comes from WFH requests in Salesforce (the Request object). Requests marked Archive/Delete and inactive resources are always left out.
 
@@ -160,6 +166,8 @@ When you look at one person, their requests read oldest to newest unless you cli
 3. **Find requests stuck with an approver:** Status **Pending approval** → open the person → read Assigned to.
 
 ## 6. The Heat map tab
+
+![Heat map](../assets/screenshots/heat-map.png)
 
 The Heat map compares WFH and PTO across all five teams at once. It ignores the practice, status and resource filters; it has its own **Year**, **Month** and **Week** pickers.
 

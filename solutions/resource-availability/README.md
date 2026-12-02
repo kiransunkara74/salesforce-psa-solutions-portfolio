@@ -4,7 +4,7 @@
 
 ![Status](https://img.shields.io/badge/status-in%20production-2ea44f) ![Platform](https://img.shields.io/badge/platform-Claude%20Dashboard-8a63d2) ![Source](https://img.shields.io/badge/data-Salesforce%20PSA-00a1e0) ![Salesforce](https://img.shields.io/badge/Salesforce-read--only-lightgrey) ![Gmail](https://img.shields.io/badge/Gmail-drafts%20on%20request-ea4335)
 
-<!-- Add an anonymised screenshot here: ![Team availability](assets/screenshots/team-availability.png) -->
+![Team availability: weekly capacity chart and free hours per resource](assets/screenshots/team-availability.png)
 
 ## The problem
 
@@ -46,6 +46,21 @@ flowchart TD
 - **Strict query inputs** — dates passed as numeric year + day-of-year with min/max rules; placeholder Ids keep `IN (...)` lists valid.
 - **Drafts, never send** — every follow-up email is reviewed by a person before it goes out.
 - **Leadership's own numbers** — timecard violations use PSA's Missing Timecard records with the leadership report's filters.
+
+## Screenshots
+
+*People, managers and client names are replaced with placeholders; bill rates and revenue are blurred.*
+
+| | |
+| --- | --- |
+| **Team availability** — capacity chart and weekly free hours | **Day view** — hours per day from each assignment's schedule |
+| ![Team availability](assets/screenshots/team-availability.png) | ![Day view](assets/screenshots/team-availability-day-view.png) |
+| **Resources table and assignments** — booked %, first free week, assignment details | **Codes and holidays** — choose what counts as project work; India holiday list |
+| ![Assignments](assets/screenshots/assignments.png) | ![Project codes and holidays](assets/screenshots/project-codes-and-holidays.png) |
+| **Staff an assignment** — skills plus real availability | **Allocated vs actual** — planned vs charged hours, four views |
+| ![Staff an assignment](assets/screenshots/staff-an-assignment.png) | ![Allocated vs actual](assets/screenshots/allocated-vs-actual.png) |
+| **Timecard compliance and violations** — with Gmail draft follow-ups | **Forecasted Hours** — billable share, bench and held requests by practice |
+| ![Timecard compliance](assets/screenshots/timecard-compliance.png) | ![Forecast with held requests](assets/screenshots/forecast-with-held.png) |
 
 ## Documentation
 

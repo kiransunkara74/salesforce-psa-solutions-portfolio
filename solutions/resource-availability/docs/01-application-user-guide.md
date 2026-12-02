@@ -67,6 +67,8 @@ The filter bar at the top applies to every tab. Weeks always run Sunday to Satur
 
 ## 4. Team availability
 
+![Team availability](../assets/screenshots/team-availability.png)
+
 ### Totals
 
 Resources, Capacity hours, Project hours, Non-project hours and Available hours for the chosen people and weeks.
@@ -87,6 +89,8 @@ Click a cell to see the person's assignments; click a name to expand their hours
 
 ### Resources table
 
+![Resources table and assignments](../assets/screenshots/assignments.png)
+
 | Column | Meaning |
 | --- | --- |
 | Capacity | 40 hours × weeks |
@@ -106,6 +110,8 @@ A list of India holidays with the week each falls in; those in the chosen weeks 
 
 ## 5. Staff an assignment
 
+![Staff an assignment](../assets/screenshots/staff-an-assignment.png)
+
 Finds who has both the skills and the free hours for a new assignment. It checks everyone in the **REX skills tracker** (self-ratings 0–4 on Salesforce skills) against their available hours after projects, PTO and holidays.
 
 1. Enter **Assignment start** and **Assignment end** from the quote sheet.
@@ -119,6 +125,8 @@ Pressing Find resources also sets the dashboard dates to the assignment, so Team
 
 ## 6. Allocated vs actual
 
+![Allocated vs actual](../assets/screenshots/allocated-vs-actual.png)
+
 Compares hours allocated in Resource Planner with hours actually charged on timecards, for **completed weeks only** (up to the most recent 13).
 
 - **From week / To week** or quick ranges **Last week**, **Last 4**, **8** or **13 weeks**.
@@ -128,6 +136,8 @@ Compares hours allocated in Resource Planner with hours actually charged on time
 Tiles show **Allocated hours**, **Actual hours** and **Actual as % of allocated**. Each grid cell reads allocated / actual hours, marked ▼ charged less than allocated, ✓ as allocated, or ▲ charged more. PTO and Hol tags explain short weeks.
 
 ### Timecard compliance: last week
+
+![Timecard compliance and violations](../assets/screenshots/timecard-compliance.png)
 
 Each resource's timecards for the last full week against 40 hours, with Allocated, PTO, Holiday, Logged, Approved, Awaiting approval, Not submitted and Rejected hours, and a status:
 
@@ -153,6 +163,8 @@ It follows the report's own filters (active resources with a utilisation target 
 Both compliance sections have a **Generate drafts** button. It saves one Gmail draft per person who needs to act (no timecard, not submitted, rejected or under 40 hours; or a violation in the chosen weeks), addressed to their Salesforce email. **Nothing is sent**: review and send the drafts from Gmail. Timecards only awaiting approval are left out, since that step is the approver's. Without Gmail connected, use the ✉ button beside a name to copy the To, Subject and Message.
 
 ## 7. Forecasted Hours
+
+![Forecasted Hours with held requests](../assets/screenshots/forecast-with-held.png)
 
 Shows estimated hours from Resource Planner for **future weeks only**, starting next week (up to 26 weeks for one practice, 13 for more). Quick ranges: Next week, Next 4, 8 or 13 weeks, Rest of this month, Next month, Next quarter.
 

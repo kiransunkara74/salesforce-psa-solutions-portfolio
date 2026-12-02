@@ -4,7 +4,7 @@
 
 ![Status](https://img.shields.io/badge/status-in%20production-2ea44f) ![Platform](https://img.shields.io/badge/platform-Claude%20Dashboard-8a63d2) ![Source](https://img.shields.io/badge/data-Salesforce%20PSA-00a1e0) ![Access](https://img.shields.io/badge/access-read--only-lightgrey)
 
-<!-- Add an anonymised screenshot here: ![PTO tab](assets/screenshots/pto-tab.png) -->
+![PTO tab: summary by resource and totals](assets/screenshots/pto-summary.png)
 
 ## The problem
 
@@ -41,6 +41,17 @@ flowchart TD
 - **Each viewer's own access** — Salesforce sharing rules apply per person; no shared credentials.
 - **Transparent logic** — every number traces to its query, and the calculation code is visible to readers.
 - **Validated inputs** — practice values from a fixed list and strictly formatted dates; nothing else reaches SOQL.
+
+## Screenshots
+
+*Names, approvers and company branding are replaced with placeholders.*
+
+| | |
+| --- | --- |
+| **PTO tab** — summary by resource, leave types, same-day rate | **PTO drill-down** — weekly trend, timecards, approvals and Resource Planner setup |
+| ![PTO summary](assets/screenshots/pto-summary.png) | ![PTO requests](assets/screenshots/pto-requests.png) |
+| **WFH tab** — status split, 20-day quota, same-day requests | **Heat map** — WFH and PTO days across five teams |
+| ![WFH tab](assets/screenshots/wfh-tab.png) | ![Heat map](assets/screenshots/heat-map.png) |
 
 ## Documentation
 

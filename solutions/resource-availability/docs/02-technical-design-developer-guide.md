@@ -1,4 +1,5 @@
 # Resource Availability — Technical Design & Developer Guide
+<!-- {% raw %} -->
 
 *Version 1.0 · December 2026 · Owner: Kiran Sunkara*
 
@@ -326,3 +327,5 @@ The easiest path is to ask Claude in a chat with the tracker link and describe t
 - [Application User Guide](01-application-user-guide.md)
 - [Application Design & Development Document](03-application-design-development-document.md)
 - [Source](../src/)
+
+<!-- {% endraw %} -->
