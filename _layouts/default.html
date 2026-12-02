@@ -98,9 +98,20 @@
     td img { margin: 4px 0 !important; min-width: 280px; }
 
     /* Mermaid diagrams */
-    .diagram { margin: 8px 0 24px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; overflow-x: auto; text-align: center; }
-    .diagram svg { max-width: 100%; height: auto; }
-    .diagram pre.mermaid { background: none; border: 0; padding: 0; margin: 0; }
+    .diagram { position: relative; margin: 8px 0 24px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .diagram .scroller { overflow-x: auto; padding: 20px; text-align: center; }
+    .diagram svg { height: auto; }
+    .diagram pre.mermaid { background: none; border: 0; padding: 0; margin: 0; display: inline-block; text-align: left; }
+    .diagram .expand { position: absolute; top: 8px; right: 8px; z-index: 1; font: 500 12.5px/1 Inter, sans-serif; color: var(--ink-2);
+      background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px; cursor: pointer; }
+    .diagram .expand:hover { color: var(--accent-ink); border-color: var(--accent); }
+    .diagram .hint { display: none; margin: 0; padding: 0 20px 12px; font-size: 12.5px; color: var(--ink-3); }
+    .diagram.wide .hint { display: block; }
+    .viewer { position: fixed; inset: 0; z-index: 100; background: rgba(20, 24, 30, .72); display: none; padding: 24px; }
+    .viewer.open { display: flex; }
+    .viewer .panel { margin: auto; background: #fff; border-radius: 12px; max-width: 100%; max-height: 100%; overflow: auto; padding: 28px; position: relative; }
+    .viewer .panel svg { display: block; height: auto; }
+    .viewer .close { position: sticky; float: right; top: 0; font: 500 13px/1 Inter, sans-serif; background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 7px 12px; cursor: pointer; }
 
     /* Footer */
     .site-footer { max-width: var(--max); margin: 0 auto 40px; padding: 0 24px; color: var(--ink-3); font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
@@ -194,18 +205,62 @@
         var src = (box.querySelector('code') || box).textContent;
         var d = document.createElement('div');
         d.className = 'diagram';
+        var sc = document.createElement('div'); sc.className = 'scroller';
         var p = document.createElement('pre');
         p.className = 'mermaid'; p.textContent = src;
-        d.appendChild(p);
+        sc.appendChild(p); d.appendChild(sc);
+        var hint = document.createElement('p'); hint.className = 'hint';
+        hint.textContent = 'Wide diagram: scroll sideways, or open it full screen.';
+        d.appendChild(hint);
         box.parentNode.replaceChild(d, box);
       });
+
+      // Full-screen viewer shared by all diagrams
+      var viewer = document.createElement('div'); viewer.className = 'viewer';
+      viewer.innerHTML = '<div class="panel" role="dialog" aria-modal="true" aria-label="Diagram"><button class="close" type="button">Close ✕</button><div class="body"></div></div>';
+      document.body.appendChild(viewer);
+      function closeViewer() { viewer.classList.remove('open'); viewer.querySelector('.body').innerHTML = ''; document.body.style.overflow = ''; }
+      viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.classList.contains('close')) closeViewer(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeViewer(); });
+
+      function natural(svg) {
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        return vb && vb.width ? { w: vb.width, h: vb.height } : { w: svg.getBoundingClientRect().width, h: svg.getBoundingClientRect().height };
+      }
+      function finish() {
+        document.querySelectorAll('.diagram').forEach(function (d) {
+          var svg = d.querySelector('svg'); if (!svg) return;
+          var n = natural(svg);
+          // Keep the diagram at its natural size; wide ones scroll instead of shrinking.
+          svg.removeAttribute('height');
+          svg.style.maxWidth = 'none';
+          svg.style.width = n.w + 'px';
+          var sc = d.querySelector('.scroller');
+          if (n.w > sc.clientWidth - 40) d.classList.add('wide');
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'expand'; b.textContent = '⤢ Full screen';
+          b.addEventListener('click', function () {
+            var copy = svg.cloneNode(true);
+            // Fit the whole diagram to the screen (enlarging small ones up to 1.5x); scroll only on very small screens.
+            var fitW = Math.min(window.innerWidth - 104, n.w * 1.5);
+            var fitH = (window.innerHeight - 140) * n.w / n.h;
+            var wpx = Math.max(Math.min(fitW, fitH), Math.min(n.w, 600));
+            copy.style.width = wpx + 'px'; copy.style.maxWidth = 'none';
+            var body = viewer.querySelector('.body'); body.innerHTML = ''; body.appendChild(copy);
+            viewer.classList.add('open'); document.body.style.overflow = 'hidden';
+            viewer.querySelector('.close').focus();
+          });
+          d.appendChild(b);
+        });
+      }
+
       if (seen.length) {
         var s = document.createElement('script');
         s.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
         s.onload = function () {
           window.mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict',
-            flowchart: { htmlLabels: true, curve: 'basis' }, fontFamily: 'Inter, sans-serif' });
-          window.mermaid.run({ querySelector: '.diagram .mermaid' });
+            flowchart: { htmlLabels: true, curve: 'basis', useMaxWidth: false }, fontFamily: 'Inter, sans-serif' });
+          window.mermaid.run({ querySelector: '.diagram .mermaid' }).then(finish, finish);
         };
         document.body.appendChild(s);
       }
