@@ -64,9 +64,9 @@ flowchart TD
 
 ## Documentation
 
-1. [Application User Guide](docs/01-application-user-guide.md)
-2. [Technical Design & Developer Guide](docs/02-technical-design-developer-guide.md)
-3. [Application Design & Development Document](docs/03-application-design-development-document.md)
+1. [Application User Guide](docs/01-application-user-guide.md) · [PDF](docs/01-application-user-guide.pdf)
+2. [Technical Design & Developer Guide](docs/02-technical-design-developer-guide.md) · [PDF](docs/02-technical-design-developer-guide.pdf)
+3. [Application Design & Development Document](docs/03-application-design-development-document.md) · [PDF](docs/03-application-design-development-document.pdf)
 
 ## Source
 

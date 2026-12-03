@@ -57,6 +57,10 @@
     .page { max-width: var(--max); margin: 28px auto 48px; padding: 0 24px; }
     .crumbs { font-size: 13px; color: var(--ink-3); margin: 0 0 12px; }
     .crumbs a { color: var(--ink-3); }
+    .pdf-bar { margin: -4px 0 12px; text-align: right; }
+    .pdf-btn { display: inline-block; padding: 7px 14px; border-radius: 8px; background: #1f5fbf; color: #fff !important;
+               font-size: 13px; font-weight: 600; text-decoration: none !important; }
+    .pdf-btn:hover { background: #174a96; }
     .content { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 40px 48px; }
 
     /* Markdown */
@@ -129,7 +133,7 @@
       td img { min-width: 220px; }
     }
     @media print {
-      .site-header, .site-footer, .crumbs { display: none; }
+      .site-header, .site-footer, .crumbs, .pdf-bar { display: none; }
       .content { border: 0; padding: 0; }
       body { background: #fff; }
     }
@@ -161,6 +165,10 @@
       {% endif %}
       · {{ page_title }}
     </p>
+    {% endif %}
+    {% if page.path contains '/docs/' and page.path contains '.md' %}
+    {% assign pdf = page.path | replace: '.md', '.pdf' | prepend: '/' | relative_url %}
+    <p class="pdf-bar"><a class="pdf-btn" href="{{ pdf }}" download>⬇ Download PDF</a></p>
     {% endif %}
     <article class="content">
       {{ content }}
